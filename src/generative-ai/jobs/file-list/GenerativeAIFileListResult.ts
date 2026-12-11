@@ -1,5 +1,6 @@
 import { GenerativeAIJobType } from '../../GenerativeAIJobType';
 import { IGenerativeAIJobResult } from '../../job/GenerativeAIJobResult';
+import type { IGenerativeAIFileAttributes } from '../../rag/GenerativeAIRagConnector';
 
 /**
  * The AI file Interface
@@ -36,6 +37,11 @@ export interface IGenerativeAIFile {
    * When the file's state last changed (ms since epoch), when known.
    */
   updatedAt?: number;
+
+  /**
+   * The attributes stored with the file, when it has any.
+   */
+  attributes?: IGenerativeAIFileAttributes;
 }
 
 /**

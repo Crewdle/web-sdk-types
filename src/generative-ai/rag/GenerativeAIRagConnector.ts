@@ -21,6 +21,29 @@ export interface IGenerativeAIRagCollection {
 }
 
 /**
+ * Per-file attributes stored with a file and returned with its search hits and in file lists
+ * (partner knowledge API). Never embedded and never part of the chunk text.
+ * @category AI
+ */
+export interface IGenerativeAIFileAttributes {
+  /** Where the file comes from (e.g. a source system name). */
+  source?: string;
+  /** A human title for the file. */
+  title?: string;
+  /** An http(s) link to the original document. */
+  url?: string;
+}
+
+/**
+ * Options of one ingest.
+ * @category AI
+ */
+export interface IGenerativeAIRagIngestOptions {
+  /** Per-file attributes (replace the earlier file's attributes, like the content). */
+  attributes?: IGenerativeAIFileAttributes;
+}
+
+/**
  * What a connector stored for one ingested file.
  * @category AI
  */
@@ -77,11 +100,12 @@ export interface IGenerativeAIRagConnector {
    * @param collection The collection to ingest the file.
    * @param fileName The name of the file to ingest.
    * @param content The content of the file to ingest.
+   * @param options Per-ingest options (attributes); connectors that do not support them ignore them.
    * Re-ingesting the same `fileName` in the same collection and namespace replaces the earlier file.
    * @returns A promise that resolves when the file is ingested. Connectors that can report what they
    * stored resolve with `{ fileId, chunkCount }`; older connectors resolve with nothing.
    */
-  ingestFile(collection: IGenerativeAIRagCollection, fileName: string, content: string | IIndex[]): Promise<void | IGenerativeAIRagIngestReport>;
+  ingestFile(collection: IGenerativeAIRagCollection, fileName: string, content: string | IIndex[], options?: IGenerativeAIRagIngestOptions): Promise<void | IGenerativeAIRagIngestReport>;
 
   /**
    * List files in a collection.

@@ -1,4 +1,5 @@
 import { GenerativeAIJobType } from '../../GenerativeAIJobType';
+import type { IGenerativeAIFileAttributes } from '../../rag/GenerativeAIRagConnector';
 import { IGenerativeAICreateJobParameters } from '../generic';
 /**
  * Represents the parameters to create a file ingest job
@@ -25,4 +26,8 @@ export interface IGenerativeAIFileIngestCreateJobParameters extends IGenerativeA
      * The file content to ingest.
      */
     content: string;
+    /**
+     * Per-file attributes ({ source, title, url }) stored with the file and returned with its search hits.
+     */
+    attributes?: IGenerativeAIFileAttributes;
 }
