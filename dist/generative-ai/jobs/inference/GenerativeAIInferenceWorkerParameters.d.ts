@@ -226,6 +226,11 @@ export interface IGenerativeAIInferenceTool {
      */
     namespace?: string;
     /**
+     * Knowledge retrieval mode: 'answer' (default, a synthesized answer) or
+     * 'chunks' (the raw matching chunks with file name and score).
+     */
+    retrievalMode?: 'answer' | 'chunks';
+    /**
      * The form skill questions for the tool.
      */
     questions?: IGenerativeAIInferenceQuestion[];

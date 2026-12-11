@@ -21,6 +21,21 @@ export interface IGenerativeAIFile {
    * The file status.
    */
   status: string;
+
+  /**
+   * The number of chunks stored for the file, when known.
+   */
+  chunkCount?: number;
+
+  /**
+   * A short error code when the last ingest of the file failed (status 'failed').
+   */
+  error?: string;
+
+  /**
+   * When the file's state last changed (ms since epoch), when known.
+   */
+  updatedAt?: number;
 }
 
 /**
