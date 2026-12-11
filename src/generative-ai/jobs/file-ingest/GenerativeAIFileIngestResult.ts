@@ -11,4 +11,14 @@ export interface IGenerativeAIFileIngestResult extends IGenerativeAIJobResult {
    * The file ingest AI job type.
    */
   type: GenerativeAIJobType.FileIngest;
+
+  /**
+   * The stored file id, when the connector reports it.
+   */
+  fileId?: string;
+
+  /**
+   * The number of chunks stored, when the connector reports it.
+   */
+  chunkCount?: number;
 }

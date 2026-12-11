@@ -18,6 +18,16 @@ export interface IGenerativeAIRagCollection {
     vendorId?: string;
 }
 /**
+ * What a connector stored for one ingested file.
+ * @category AI
+ */
+export interface IGenerativeAIRagIngestReport {
+    /** The stored file id (S3 Vectors: a hash of the file name/path). */
+    fileId: string;
+    /** Number of chunks stored for the file. */
+    chunkCount: number;
+}
+/**
  * Generative AI Rag Connector Interface
  * @category AI
  */
@@ -59,9 +69,11 @@ export interface IGenerativeAIRagConnector {
      * @param collection The collection to ingest the file.
      * @param fileName The name of the file to ingest.
      * @param content The content of the file to ingest.
-     * @returns A promise that resolves when the file is ingested.
+     * Re-ingesting the same `fileName` in the same collection and namespace replaces the earlier file.
+     * @returns A promise that resolves when the file is ingested. Connectors that can report what they
+     * stored resolve with `{ fileId, chunkCount }`; older connectors resolve with nothing.
      */
-    ingestFile(collection: IGenerativeAIRagCollection, fileName: string, content: string | IIndex[]): Promise<void>;
+    ingestFile(collection: IGenerativeAIRagCollection, fileName: string, content: string | IIndex[]): Promise<void | IGenerativeAIRagIngestReport>;
     /**
      * List files in a collection.
      * @param collection The collection to list files.
